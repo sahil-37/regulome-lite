@@ -1,0 +1,31 @@
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                          ProfilerStep*         0.00%       0.000us         0.00%       0.000us       0.000us     721.748ms       100.52%     721.748ms     144.350ms             5  
+                        aten::_flash_attention_backward         0.06%     467.579us         0.40%       3.175ms     158.726us     135.642ms        18.89%     138.662ms       6.933ms            20  
+void pytorch_flash::flash_bwd_dq_dk_dv_loop_seqk_par...         0.00%       0.000us         0.00%       0.000us       0.000us     129.947ms        18.10%     129.947ms       6.497ms            20  
+                             aten::convolution_backward         0.50%       3.976ms         1.13%       8.942ms     198.715us      86.029ms        11.98%      95.834ms       2.130ms            45  
+                         aten::_flash_attention_forward         0.05%     392.004us         0.14%       1.122ms      56.117us      66.712ms         9.29%      66.712ms       3.336ms            20  
+void pytorch_flash::flash_fwd_kernel<Flash_fwd_kerne...         0.00%       0.000us         0.00%       0.000us       0.000us      66.712ms         9.29%      66.712ms       3.336ms            20  
+                                            aten::copy_         0.80%       6.378ms         1.64%      13.050ms      12.609us      58.028ms         8.08%      58.028ms      56.066us          1035  
+                                             aten::add_         0.24%       1.900ms         0.37%       2.978ms       4.690us      44.467ms         6.19%      44.467ms      70.026us           635  
+                                aten::cudnn_convolution         0.27%       2.173ms         0.36%       2.877ms      63.925us      41.831ms         5.83%      41.831ms     929.574us            45  
+                       aten::native_batch_norm_backward         0.07%     552.140us         0.20%       1.595ms      39.886us      31.548ms         4.39%      31.548ms     788.700us            40  
+void at::native::batch_norm_backward_kernel<c10::BFl...         0.00%       0.000us         0.00%       0.000us       0.000us      31.548ms         4.39%      31.548ms     788.700us            40  
+                 aten::max_pool2d_with_indices_backward         0.04%     356.006us         0.11%     891.332us      35.653us      31.509ms         4.39%      37.361ms       1.494ms            25  
+void at::native::(anonymous namespace)::max_pool_bac...         0.00%       0.000us         0.00%       0.000us       0.000us      31.509ms         4.39%      31.509ms       1.260ms            25  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us      31.135ms         4.34%      31.135ms     389.183us            80  
+void cudnn::engines_precompiled::nchwToNhwcKernel<__...         0.00%       0.000us         0.00%       0.000us       0.000us      30.805ms         4.29%      30.805ms     220.035us           140  
+                                               aten::mm         0.64%       5.114ms         0.89%       7.055ms      35.275us      29.983ms         4.18%      29.983ms     149.914us           200  
+                                              aten::add         0.16%       1.281ms         0.23%       1.846ms      18.459us      28.033ms         3.90%      28.033ms     280.334us           100  
+void at::native::elementwise_kernel<128, 4, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us      23.654ms         3.29%      23.654ms     363.906us            65  
+                                aten::native_batch_norm         0.14%       1.084ms         0.31%       2.480ms      61.992us      22.280ms         3.10%      22.280ms     557.009us            40  
+                                    aten::gelu_backward         0.08%     669.787us         0.13%       1.036ms      15.940us      21.335ms         2.97%      21.335ms     328.234us            65  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us      21.335ms         2.97%      21.335ms     328.234us            65  
+                       aten::native_layer_norm_backward         0.11%     837.039us         0.43%       3.422ms      76.052us      20.991ms         2.92%      32.498ms     722.167us            45  
+void at::native::elementwise_kernel<128, 2, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us      20.587ms         2.87%      20.587ms     179.014us           115  
+                                              aten::sum         0.36%       2.859ms         0.61%       4.837ms      32.243us      18.269ms         2.54%      18.269ms     121.795us           150  
+                          aten::max_pool2d_with_indices         0.06%     447.699us         0.08%     600.149us      24.006us      18.126ms         2.52%      18.126ms     725.027us            25  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 794.717ms
+Self CUDA time total: 718.006ms

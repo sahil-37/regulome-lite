@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "regulome"
+version = "0.1.0"
+description = "Sequence-to-chromatin models on ENCODE data: data pipeline, distributed training, biological evaluation"
+requires-python = ">=3.11"
+dependencies = ["numpy", "pandas", "pyyaml", "requests", "pyBigWig", "pyfaidx", "torch>=2.4"]
+
+[project.optional-dependencies]
+cloud = ["modal"]
+tracking = ["wandb"]
+web = ["fastapi>=0.115", "uvicorn>=0.30", "python-multipart"]
+chrombpnet = ["h5py"]   # converting ENCODE ChromBPNet Keras files (regulome chrombpnet fetch)
+dev = ["pytest", "ruff", "httpx"]
+
+[project.scripts]
+regulome = "regulome.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"regulome.web" = ["static/*"]
+"regulome" = ["resources/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["network: tests that call the ENCODE API"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]   # pinned: ruff defaults change between releases
+ignore = ["E501"]                          # line length is the formatter's job

@@ -1,0 +1,50 @@
+{
+ "HEPG2_fold1": {
+  "cell_type": "HEPG2",
+  "fold": 1,
+  "source": "./fold_1/model.chrombpnet_nobias.fold_1.ENCSR149XIL.h5",
+  "n_sequences": 24,
+  "tensorflow": "2.15.1",
+  "keras_outputs": [
+   [
+    null,
+    1000
+   ],
+   [
+    null,
+    1
+   ]
+  ],
+  "max_abs_diff_profile_logits": 5.817413330078125e-05,
+  "max_abs_diff_logcounts": 9.5367431640625e-07,
+  "logcounts_range": [
+   5.683866500854492,
+   7.529150485992432
+  ],
+  "pass": true
+ },
+ "K562_fold1": {
+  "cell_type": "K562",
+  "fold": 1,
+  "source": "./fold_1/model.chrombpnet_nobias.fold_1.ENCSR000EOT.h5",
+  "n_sequences": 24,
+  "tensorflow": "2.15.1",
+  "keras_outputs": [
+   [
+    null,
+    1000
+   ],
+   [
+    null,
+    1
+   ]
+  ],
+  "max_abs_diff_profile_logits": 4.3392181396484375e-05,
+  "max_abs_diff_logcounts": 9.5367431640625e-07,
+  "logcounts_range": [
+   6.2579169273376465,
+   8.48020076751709
+  ],
+  "pass": true
+ }
+}

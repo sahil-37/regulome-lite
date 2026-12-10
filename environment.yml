@@ -1,0 +1,24 @@
+name: regulome
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - python=3.11
+  - numpy
+  - pandas
+  - pyyaml
+  - requests
+  - pybigwig      # bioconda build has libcurl: reads remote bigWigs by HTTP range requests
+  - pyfaidx
+  - h5py          # reads ENCODE ChromBPNet weights (Keras HDF5) without TensorFlow
+  - pytorch       # conda-forge build shares one OpenMP runtime with numpy (pip torch aborts on macOS)
+  - pytest
+  - ruff
+  - pip
+  - pip:
+      - modal
+      - fastapi        # regulome ui (the web workbench)
+      - uvicorn
+      - python-multipart
+      - httpx          # FastAPI's test client

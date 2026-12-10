@@ -1,0 +1,46 @@
+# Cross-cell model: DNA + ATAC measured in the cell -> CTCF, POLR2A, H3K27ac, H3K4me3 in that cell.
+# Trained on K562 only; evaluated on GM12878 and HepG2 (regulome.xcell), where the DNA is the same
+# but ATAC and the targets differ. Same "borzoi_mini" shape as mini.yaml.
+out: runs/xcell/dna_atac
+wandb: null
+
+data:
+  root: /vol/k562_32bp
+  train: [chr1, chr2, chr3, chr4, chr5, chr6, chr7, chr10, chr11, chr12, chr13, chr14, chr15, chr16,
+          chr17, chr18, chr19, chr20, chr21, chr22, chrX]
+  valid: [chr8]
+  seq_len: 16384
+  crop_bins: 64
+  max_valid_windows: 2000
+  exclude: homology
+  tracks: [ctcf, polr2a, h3k27ac, h3k4me3]
+  aux: [atac]
+  no_seq: false              # true = ATAC-only baseline (no DNA)
+
+model:
+  channels: [96, 128, 160, 192, 256]
+  n_layers: 4
+  n_heads: 8
+  dropout: 0.1
+  attn_pool: 4               # Phase 1: +0.01 r, 31% faster than 1
+
+train:
+  batch_size: 32
+  lr: 1.0e-3
+  weight_decay: 0.01
+  warmup: 500
+  steps: 10000
+  eval_every: 1000
+  ckpt_every: 500
+  log_every: 50
+  grad_clip: 1.0
+  loss: poisson_multinomial  # Phase 1: peak height 0.31 -> 0.39
+  loss_clip: 0
+  total_weight: 0.2
+  workers: 3
+  seed: 0
+  device: auto
+  precision: auto
+  strategy: ddp
+  compile: true
+  fused_adam: true

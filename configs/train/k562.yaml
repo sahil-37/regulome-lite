@@ -1,0 +1,38 @@
+# Whole-genome K562 model on one GPU (Modal: `modal run modal_app/train.py`).
+# chr8 is validation and chr9 is test, as in meta.json. chr9 is only scored at the end (stage 4).
+out: runs/k562
+wandb: null
+
+data:
+  root: /vol/k562_32bp       # copied to the container's local disk before training
+  train: [chr1, chr2, chr3, chr4, chr5, chr6, chr7, chr10, chr11, chr12, chr13, chr14, chr15, chr16,
+          chr17, chr18, chr19, chr20, chr21, chr22, chrX]
+  valid: [chr8]
+  seq_len: 131072            # 131 kb in
+  crop_bins: 256             # 4096 bins per window, central 3584 (115 kb) predicted
+  max_valid_windows: 300
+
+model:
+  channels: [96, 128, 160, 192, 256]
+  n_layers: 4
+  n_heads: 8
+  dropout: 0.1
+
+train:
+  batch_size: 8
+  lr: 5.0e-4
+  weight_decay: 0.01
+  warmup: 500
+  steps: 10000
+  eval_every: 1000
+  ckpt_every: 500            # resumable state.pt; a restarted container loses at most 500 steps
+  log_every: 50
+  grad_clip: 1.0
+  loss_clip: 32
+  workers: 3                # GPU waited on data 0% of the time with 6; 3 fit in 4 cores
+  seed: 0
+  device: auto
+  precision: auto            # bf16 autocast on CUDA: 5x fp32 (FlashAttention needs 16-bit)
+  strategy: ddp             # used under torchrun: ddp or fsdp (see src/regulome/dist.py)
+  compile: true             # +18% samples/s and half the memory on an A10 (results/bench_a10.json)
+  fused_adam: true

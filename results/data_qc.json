@@ -1,0 +1,1830 @@
+[
+ {
+  "cell": "k562",
+  "track": "atac",
+  "experiment": "ENCSR868FGK",
+  "assay": "ATAC-seq",
+  "replicates": "1,2,3",
+  "lab": "Michael Snyder, Stanford",
+  "audit": {
+   "ERROR": [],
+   "NOT_COMPLIANT": [],
+   "WARNING": [
+    "moderate library complexity"
+   ]
+  },
+  "metrics": {
+   "frip|pseudoreplicated peaks": [
+    0.3868004820038227,
+    0.38269428060263666,
+    0.3768274072115838,
+    0.4022885350350227
+   ],
+   "reproducible_peaks|pseudoreplicated peaks": [
+    241112,
+    241524,
+    249239,
+    269800
+   ],
+   "mapped_reads|unfiltered alignments": [
+    338510587,
+    229759160,
+    238452840
+   ],
+   "reproducible_peaks|IDR thresholded peaks": [
+    153226,
+    181340,
+    159628,
+    172732,
+    172732,
+    152029
+   ],
+   "frip|IDR thresholded peaks": [
+    0.3380566836862022,
+    0.35596891636113215,
+    0.32863531662263346,
+    0.34998514311911555,
+    0.3475115299714441,
+    0.33433249549640537
+   ],
+   "self_consistency_ratio|IDR thresholded peaks": [
+    1.0499838846535858
+   ],
+   "rescue_ratio|IDR thresholded peaks": [
+    1.0498344255841419
+   ],
+   "frip|conservative IDR thresholded peaks": [
+    0.34994836167173976
+   ],
+   "reproducible_peaks|conservative IDR thresholded peaks": [
+    172732
+   ],
+   "NRF|alignments": [
+    0.906042,
+    0.906813,
+    0.889353
+   ],
+   "PBC2|alignments": [
+    12.409107,
+    13.064413,
+    10.512745
+   ],
+   "PBC1|alignments": [
+    0.916888,
+    0.920678,
+    0.901842
+   ],
+   "usable_fragments|alignments": [
+    82519638,
+    76393585,
+    114471886
+   ],
+   "mapped_reads|alignments": [
+    165039276,
+    152787170,
+    228943772
+   ],
+   "tss_enrichment|alignments": [
+    14.046033771589538,
+    14.135554349398104,
+    13.563617226141593
+   ],
+   "reproducible_peaks|replicated peaks": [
+    262439,
+    262439,
+    262439
+   ],
+   "frip|replicated peaks": [
+    0.3989283959134731,
+    0.3970487745182932,
+    0.3984352820036003
+   ],
+   "self_consistency_ratio|pseudoreplicated peaks": [
+    1.0337063273499452
+   ],
+   "rescue_ratio|pseudoreplicated peaks": [
+    1.0280484226810802
+   ]
+  }
+ },
+ {
+  "cell": "k562",
+  "track": "dnase",
+  "experiment": "ENCSR000EKS",
+  "assay": "DNase-seq",
+  "replicates": "1",
+  "lab": "Gregory Crawford, Duke",
+  "audit": {
+   "ERROR": [],
+   "NOT_COMPLIANT": [],
+   "WARNING": [
+    "low spot score",
+    "mixed read lengths"
+   ]
+  },
+  "metrics": {
+   "spot1_score|alignments": [
+    0.321,
+    0.2822
+   ],
+   "NRF|alignments": [
+    0.921206
+   ],
+   "RSC|alignments": [
+    10.1569
+   ],
+   "PBC2|alignments": [
+    16.433441
+   ],
+   "PBC1|alignments": [
+    0.934191
+   ],
+   "NSC|alignments": [
+    3.793806
+   ]
+  }
+ },
+ {
+  "cell": "k562",
+  "track": "ctcf",
+  "experiment": "ENCSR000EGM",
+  "assay": "TF ChIP-seq",
+  "replicates": "1,2",
+  "lab": "Michael Snyder, Stanford",
+  "audit": {
+   "ERROR": [],
+   "NOT_COMPLIANT": [],
+   "WARNING": [
+    "improper control_type of control experiment",
+    "low read length",
+    "mild to moderate bottlenecking",
+    "missing controlled_by"
+   ]
+  },
+  "metrics": {
+   "frip|optimal IDR thresholded peaks": [
+    0.16743508948086183,
+    0.16743508948086183
+   ],
+   "rescue_ratio|optimal IDR thresholded peaks": [
+    1.04652735881826,
+    1.04652735881826
+   ],
+   "self_consistency_ratio|optimal IDR thresholded peaks": [
+    1.1113147141834112,
+    1.1113147141834112
+   ],
+   "frip|conservative IDR thresholded peaks": [
+    0.16743508948086183,
+    0.1596492257550034,
+    0.1596492257550034,
+    0.16743508948086183
+   ],
+   "rescue_ratio|conservative IDR thresholded peaks": [
+    1.04652735881826,
+    1.04652735881826
+   ],
+   "self_consistency_ratio|conservative IDR thresholded peaks": [
+    1.1113147141834112,
+    1.1113147141834112
+   ],
+   "self_consistency_ratio|IDR thresholded peaks": [
+    1.1079764520542266,
+    1.1079764520542266
+   ],
+   "rescue_ratio|IDR thresholded peaks": [
+    1.0466762980006064,
+    1.0466762980006064
+   ],
+   "reproducible_peaks|IDR thresholded peaks": [
+    58684,
+    53451,
+    48242,
+    58684,
+    53451,
+    48242
+   ],
+   "frip|IDR thresholded peaks": [
+    0.16155308658545342,
+    0.17218712840515807,
+    0.13880523248192045,
+    0.16155308658545342,
+    0.17218712840515807,
+    0.13880523248192045
+   ],
+   "mapped_reads|unfiltered alignments": [
+    32462716,
+    33092529
+   ],
+   "reproducible_peaks|conservative IDR thresholded peaks": [
+    56067,
+    56067
+   ],
+   "NRF|alignments": [
+    0.850606,
+    0.891947,
+    0.851999,
+    0.892923
+   ],
+   "RSC|alignments": [
+    1.835385,
+    1.873621,
+    2.139714,
+    2.149344
+   ],
+   "PBC2|alignments": [
+    8.158874,
+    11.183436,
+    8.24813,
+    11.3243
+   ],
+   "PBC1|alignments": [
+    0.868265,
+    0.904224,
+    0.869774,
+    0.905404
+   ],
+   "NSC|alignments": [
+    2.055142,
+    1.719311,
+    2.934706,
+    2.223003
+   ],
+   "usable_fragments|alignments": [
+    21960780,
+    22565054,
+    23308316,
+    23913623
+   ],
+   "mapped_reads|alignments": [
+    23308316,
+    23913623
+   ]
+  }
+ },
+ {
+  "cell": "k562",
+  "track": "gata1",
+  "experiment": "ENCSR000EFT",
+  "assay": "TF ChIP-seq",
+  "replicates": "1,2",
+  "lab": "Michael Snyder, Stanford",
+  "audit": {
+   "ERROR": [],
+   "NOT_COMPLIANT": [],
+   "WARNING": [
+    "improper control_type of control experiment",
+    "inconsistent control read length",
+    "low read depth",
+    "low read length",
+    "mild to moderate bottlenecking",
+    "missing controlled_by"
+   ]
+  },
+  "metrics": {
+   "mapped_reads|unfiltered alignments": [
+    24657752,
+    22786779
+   ],
+   "NSC|alignments": [
+    1.126541,
+    1.350618,
+    1.119055,
+    1.267891
+   ],
+   "RSC|alignments": [
+    1.825709,
+    1.901578,
+    1.940458,
+    1.877583
+   ],
+   "usable_fragments|alignments": [
+    15968477,
+    15202271,
+    15069979,
+    14607643
+   ],
+   "mapped_reads|alignments": [
+    15968477,
+    15202271
+   ],
+   "NRF|alignments": [
+    0.853216,
+    0.896517,
+    0.851597,
+    0.892921
+   ],
+   "PBC2|alignments": [
+    6.336734,
+    9.536839,
+    6.245977,
+    9.178387
+   ],
+   "PBC1|alignments": [
+    0.848304,
+    0.896272,
+    0.846273,
+    0.892366
+   ],
+   "frip|IDR thresholded peaks": [
+    0.03166584260345629,
+    0.015260440929964704,
+    0.03681916997795921
+   ],
+   "self_consistency_ratio|IDR thresholded peaks": [
+    1.9749265087324919
+   ],
+   "rescue_ratio|IDR thresholded peaks": [
+    1.217723199468968
+   ],
+   "reproducible_peaks|IDR thresholded peaks": [
+    14676,
+    5783,
+    11421
+   ],
+   "reproducible_peaks|conservative IDR thresholded peaks": [
+    12052
+   ],
+   "frip|conservative IDR thresholded peaks": [
+    0.02881531748933327,
+    0.03341837833233404,
+    0.03341837833233404
+   ],
+   "rescue_ratio|conservative IDR thresholded peaks": [
+    1.3427212874908558,
+    1.3427212874908558
+   ],
+   "self_consistency_ratio|conservative IDR thresholded peaks": [
+    2.1425038051750382,
+    2.1425038051750382
+   ],
+   "frip|optimal IDR thresholded peaks": [
+    0.03341837833233404,
+    0.03341837833233404
+   ],
+   "rescue_ratio|optimal IDR thresholded peaks": [
+    1.3427212874908558,
+    1.3427212874908558
+   ],
+   "self_consistency_ratio|optimal IDR thresholded peaks": [
+    2.1425038051750382,
+    2.1425038051750382
+   ]
+  }
+ },
+ {
+  "cell": "k562",
+  "track": "tal1",
+  "experiment": "ENCSR106FRG",
+  "assay": "TF ChIP-seq",
+  "replicates": "1,2",
+  "lab": "Michael Snyder, Stanford",
+  "audit": {
+   "ERROR": [],
+   "NOT_COMPLIANT": [],
+   "WARNING": [
+    "mild to moderate bottlenecking"
+   ]
+  },
+  "metrics": {
+   "self_consistency_ratio|IDR thresholded peaks": [
+    1.525744218730037
+   ],
+   "rescue_ratio|IDR thresholded peaks": [
+    1.1111016115932117
+   ],
+   "reproducible_peaks|IDR thresholded peaks": [
+    25992,
+    15654,
+    23884
+   ],
+   "frip|IDR thresholded peaks": [
+    0.114828816923859,
+    0.07549376298117359,
+    0.13925328917927932
+   ],
+   "usable_fragments|alignments": [
+    22815874,
+    20642394,
+    22660331,
+    20494892
+   ],
+   "mapped_reads|alignments": [
+    45631748,
+    41284788
+   ],
+   "NSC|alignments": [
+    2.14816,
+    1.58334,
+    2.118485,
+    1.582221
+   ],
+   "RSC|alignments": [
+    2.926367,
+    3.147735,
+    1.82893,
+    2.05933
+   ],
+   "NRF|alignments": [
+    0.9168,
+    0.880199,
+    0.91722,
+    0.880872
+   ],
+   "PBC2|alignments": [
+    11.768655,
+    8.084789,
+    11.829136,
+    8.135166
+   ],
+   "PBC1|alignments": [
+    0.91595,
+    0.878342,
+    0.916377,
+    0.879059
+   ],
+   "reproducible_peaks|conservative IDR thresholded peaks": [
+    23393
+   ],
+   "frip|conservative IDR thresholded peaks": [
+    0.1119783581803122,
+    0.11797909143002228,
+    0.11797909143002228
+   ],
+   "mapped_reads|unfiltered alignments": [
+    52723073,
+    55893488
+   ],
+   "frip|optimal IDR thresholded peaks": [
+    0.11797909143002228,
+    0.11797909143002228
+   ],
+   "rescue_ratio|optimal IDR thresholded peaks": [
+    1.2669737901422309,
+    1.2669737901422309
+   ],
+   "self_consistency_ratio|optimal IDR thresholded peaks": [
+    1.4712183571066133,
+    1.4712183571066133
+   ],
+   "rescue_ratio|conservative IDR thresholded peaks": [
+    1.2669737901422309,
+    1.2669737901422309
+   ],
+   "self_consistency_ratio|conservative IDR thresholded peaks": [
+    1.4712183571066133,
+    1.4712183571066133
+   ]
+  }
+ },
+ {
+  "cell": "k562",
+  "track": "polr2a",
+  "experiment": "ENCSR388QZF",
+  "assay": "TF ChIP-seq",
+  "replicates": "1,2",
+  "lab": "Michael Snyder, Stanford",
+  "audit": {
+   "ERROR": [],
+   "NOT_COMPLIANT": [],
+   "WARNING": []
+  },
+  "metrics": {
+   "mapped_reads|unfiltered alignments": [
+    46219650,
+    60440862
+   ],
+   "NSC|alignments": [
+    1.578929,
+    1.405336,
+    1.595463,
+    1.442607
+   ],
+   "RSC|alignments": [
+    1.70532,
+    1.740683,
+    1.629554,
+    1.69743
+   ],
+   "usable_fragments|alignments": [
+    25722407,
+    20026319,
+    25385236,
+    19752657
+   ],
+   "mapped_reads|alignments": [
+    51444814,
+    40052638
+   ],
+   "NRF|alignments": [
+    0.954321,
+    0.96958,
+    0.954487,
+    0.969674
+   ],
+   "PBC2|alignments": [
+    21.661171,
+    32.626007,
+    21.753662,
+    32.735202
+   ],
+   "PBC1|alignments": [
+    0.954086,
+    0.969466,
+    0.954268,
+    0.969564
+   ],
+   "reproducible_peaks|IDR thresholded peaks": [
+    40655,
+    26186,
+    34607
+   ],
+   "frip|IDR thresholded peaks": [
+    0.2015607931901754,
+    0.13446981944110648,
+    0.20276436415923285
+   ],
+   "frip|optimal IDR thresholded peaks": [
+    0.19948088848542397,
+    0.19948088848542397
+   ],
+   "rescue_ratio|optimal IDR thresholded peaks": [
+    1.1019809847384716,
+    1.1019809847384716
+   ],
+   "self_consistency_ratio|optimal IDR thresholded peaks": [
+    1.1956058433758283,
+    1.1956058433758283
+   ],
+   "frip|conservative IDR thresholded peaks": [
+    0.2022005377810958
+   ],
+   "self_consistency_ratio|conservative IDR thresholded peaks": [
+    1.3215840525471627
+   ],
+   "rescue_ratio|conservative IDR thresholded peaks": [
+    1.0121264297134425
+   ],
+   "reproducible_peaks|conservative IDR thresholded peaks": [
+    41148
+   ]
+  }
+ },
+ {
+  "cell": "k562",
+  "track": "h3k27ac",
+  "experiment": "ENCSR000AKP",
+  "assay": "Histone ChIP-seq",
+  "replicates": "1,2,3",
+  "lab": "Bradley Bernstein, Broad",
+  "audit": {
+   "ERROR": [
+    "extremely low read depth"
+   ],
+   "NOT_COMPLIANT": [],
+   "WARNING": [
+    "control low read depth",
+    "inconsistent platforms",
+    "low read depth",
+    "low read length",
+    "matching md5 sums",
+    "mild to moderate bottlenecking",
+    "missing controlled_by",
+    "mixed read lengths",
+    "moderate library complexity"
+   ]
+  },
+  "metrics": {
+   "NSC|alignments": [
+    2.128901,
+    1.719397,
+    1.111867,
+    1.669094,
+    1.917589,
+    2.128901,
+    1.719397
+   ],
+   "RSC|alignments": [
+    1.733733,
+    1.452383,
+    1.279301,
+    1.376356,
+    1.586922,
+    1.733733,
+    1.452383
+   ],
+   "usable_fragments|alignments": [
+    10668892,
+    4917355,
+    70711586,
+    4271023,
+    9761907,
+    10668892,
+    4917355
+   ],
+   "mapped_reads|alignments": [
+    10668892,
+    4917355,
+    70711586,
+    10668892,
+    4917355
+   ],
+   "NRF|alignments": [
+    0.852475,
+    0.776177,
+    0.926913,
+    0.784879,
+    0.864178,
+    0.852475,
+    0.776177
+   ],
+   "PBC2|alignments": [
+    7.83464,
+    3.136772,
+    14.888098,
+    3.262126,
+    8.553276,
+    7.83464,
+    3.136772
+   ],
+   "PBC1|alignments": [
+    0.863667,
+    0.740505,
+    0.930592,
+    0.750246,
+    0.874761,
+    0.863667,
+    0.740505
+   ],
+   "frip|pseudoreplicated peaks": [
+    0.4338833873283186,
+    0.2282621279725529,
+    0.17294123483526447,
+    0.4440195999678689,
+    0.4440195999678689,
+    0.4338833873283186,
+    0.45027285914306375
+   ],
+   "reproducible_peaks|pseudoreplicated peaks": [
+    60106,
+    54625,
+    44610,
+    38164,
+    38164,
+    60106,
+    51343
+   ],
+   "reproducible_peaks|replicated peaks": [
+    43034,
+    43034,
+    43034,
+    44703
+   ],
+   "frip|replicated peaks": [
+    0.2192996317763854,
+    0.43814948125587455,
+    0.2148816413501368,
+    0.21306204757192454,
+    0.43814948125587455,
+    0.4388988574350195
+   ],
+   "mapped_reads|unfiltered alignments": [
+    90483144,
+    8473682,
+    16245350,
+    8473682,
+    16245350
+   ],
+   "self_consistency_ratio|pseudoreplicated peaks": [
+    1.5749397337805262,
+    1.5749397337805262
+   ],
+   "rescue_ratio|pseudoreplicated peaks": [
+    1.26934516893619,
+    1.1485358924456972
+   ]
+  }
+ },
+ {
+  "cell": "k562",
+  "track": "h3k4me3",
+  "experiment": "ENCSR668LDD",
+  "assay": "Histone ChIP-seq",
+  "replicates": "1,2",
+  "lab": "Bradley Bernstein, Broad",
+  "audit": {
+   "ERROR": [],
+   "NOT_COMPLIANT": [],
+   "WARNING": [
+    "control low read depth",
+    "inconsistent control read length",
+    "inconsistent platforms",
+    "missing controlled_by"
+   ]
+  },
+  "metrics": {
+   "frip|replicated peaks": [
+    0.30484743614622223,
+    0.3000016654387852,
+    0.30484743614622223
+   ],
+   "usable_fragments|alignments": [
+    26599233,
+    25257644,
+    28163254,
+    26717178
+   ],
+   "NRF|alignments": [
+    0.894009,
+    0.900019,
+    0.894437,
+    0.900899
+   ],
+   "RSC|alignments": [
+    1.300348,
+    1.253953,
+    1.366798,
+    1.332921
+   ],
+   "PBC2|alignments": [
+    10.69467,
+    12.035535,
+    10.774985,
+    12.200012
+   ],
+   "PBC1|alignments": [
+    0.90083,
+    0.909089,
+    0.901503,
+    0.910216
+   ],
+   "NSC|alignments": [
+    1.43429,
+    1.477279,
+    1.622124,
+    1.648307
+   ],
+   "mapped_reads|unfiltered alignments": [
+    37277557,
+    34963861
+   ],
+   "self_consistency_ratio|pseudoreplicated peaks": [
+    1.060494721589733
+   ],
+   "rescue_ratio|pseudoreplicated peaks": [
+    1.073019739178972
+   ],
+   "reproducible_peaks|pseudoreplicated peaks": [
+    21146,
+    20493,
+    19324
+   ],
+   "frip|pseudoreplicated peaks": [
+    0.3014362933586237,
+    0.33686592947803096,
+    0.2601391870413838
+   ],
+   "reproducible_peaks|replicated peaks": [
+    19707
+   ],
+   "mapped_reads|alignments": [
+    28163254,
+    26717178
+   ]
+  }
+ },
+ {
+  "cell": "gm12878",
+  "track": "atac",
+  "experiment": "ENCSR637XSC",
+  "assay": "ATAC-seq",
+  "replicates": "1,2,3",
+  "lab": "Michael Snyder, Stanford",
+  "audit": {
+   "ERROR": [],
+   "NOT_COMPLIANT": [],
+   "WARNING": [
+    "mild to moderate bottlenecking",
+    "moderate library complexity"
+   ]
+  },
+  "metrics": {
+   "reproducible_peaks|IDR thresholded peaks": [
+    187524,
+    185147,
+    182376,
+    199740,
+    199740,
+    207875
+   ],
+   "frip|IDR thresholded peaks": [
+    0.43036742145201273,
+    0.42041029135147606,
+    0.42360666694812277,
+    0.43840110688726713,
+    0.4370709812474137,
+    0.4450628428372058
+   ],
+   "mapped_reads|unfiltered alignments": [
+    228445753,
+    277489040,
+    287526259
+   ],
+   "reproducible_peaks|conservative IDR thresholded peaks": [
+    199740
+   ],
+   "frip|conservative IDR thresholded peaks": [
+    0.4392355240513833
+   ],
+   "usable_fragments|alignments": [
+    98156216,
+    104582979,
+    83592403
+   ],
+   "mapped_reads|alignments": [
+    196312432,
+    209165958,
+    167184806
+   ],
+   "NRF|alignments": [
+    0.87867,
+    0.896422,
+    0.893336
+   ],
+   "PBC2|alignments": [
+    9.220229,
+    11.180728,
+    10.37343
+   ],
+   "PBC1|alignments": [
+    0.888718,
+    0.907042,
+    0.90135
+   ],
+   "tss_enrichment|alignments": [
+    16.03141357915135,
+    16.375209888603028,
+    15.53962104764895
+   ],
+   "frip|replicated peaks": [
+    0.47518250325973455,
+    0.4764916741742209,
+    0.4754355909402636
+   ],
+   "reproducible_peaks|replicated peaks": [
+    273124,
+    273124,
+    273124
+   ],
+   "frip|pseudoreplicated peaks": [
+    0.4602487022654439,
+    0.46412547627141615,
+    0.46922944793913357,
+    0.4791345487479171
+   ],
+   "reproducible_peaks|pseudoreplicated peaks": [
+    259851,
+    257106,
+    262220,
+    277999
+   ],
+   "self_consistency_ratio|pseudoreplicated peaks": [
+    1.0198906287679013
+   ],
+   "rescue_ratio|pseudoreplicated peaks": [
+    1.0178490356028764
+   ],
+   "self_consistency_ratio|IDR thresholded peaks": [
+    1.028227398341887
+   ],
+   "rescue_ratio|IDR thresholded peaks": [
+    1.0407279463302292
+   ]
+  }
+ },
+ {
+  "cell": "gm12878",
+  "track": "dnase",
+  "experiment": "ENCSR910MAP",
+  "assay": "DNase-seq",
+  "replicates": "26",
+  "lab": "John Stamatoyannopoulos, UW",
+  "audit": {
+   "ERROR": [],
+   "NOT_COMPLIANT": [],
+   "WARNING": [
+    "mixed read lengths"
+   ]
+  },
+  "metrics": {}
+ },
+ {
+  "cell": "gm12878",
+  "track": "ctcf",
+  "experiment": "ENCSR000AKB",
+  "assay": "TF ChIP-seq",
+  "replicates": "1,2",
+  "lab": "Bradley Bernstein, Broad",
+  "audit": {
+   "ERROR": [],
+   "NOT_COMPLIANT": [
+    "control insufficient read depth",
+    "insufficient read depth"
+   ],
+   "WARNING": [
+    "control low read depth",
+    "inconsistent control read length",
+    "low read depth",
+    "low read length",
+    "mild to moderate bottlenecking",
+    "mixed read lengths"
+   ]
+  },
+  "metrics": {
+   "usable_fragments|alignments": [
+    14353930,
+    15574449,
+    7508508,
+    6771927
+   ],
+   "NRF|alignments": [
+    0.942194,
+    0.934559,
+    0.84918,
+    0.864839
+   ],
+   "RSC|alignments": [
+    2.784717,
+    2.985415,
+    2.6498,
+    3.130675
+   ],
+   "PBC2|alignments": [
+    18.51998,
+    16.621293,
+    5.988721,
+    6.748822
+   ],
+   "PBC1|alignments": [
+    0.944474,
+    0.937781,
+    0.843138,
+    0.85994
+   ],
+   "NSC|alignments": [
+    1.575476,
+    1.749648,
+    2.415595,
+    2.264753
+   ],
+   "mapped_reads|unfiltered alignments": [
+    11796291,
+    21288071
+   ],
+   "frip|conservative IDR thresholded peaks": [
+    0.160072748764701,
+    0.1572537262015434,
+    0.160072748764701
+   ],
+   "rescue_ratio|conservative IDR thresholded peaks": [
+    1.0512682275621277,
+    1.0512682275621277
+   ],
+   "self_consistency_ratio|conservative IDR thresholded peaks": [
+    1.2672079719505445,
+    1.2672079719505445
+   ],
+   "frip|optimal IDR thresholded peaks": [
+    0.160072748764701,
+    0.160072748764701
+   ],
+   "rescue_ratio|optimal IDR thresholded peaks": [
+    1.0512682275621277,
+    1.0512682275621277
+   ],
+   "self_consistency_ratio|optimal IDR thresholded peaks": [
+    1.2672079719505445,
+    1.2672079719505445
+   ],
+   "mapped_reads|alignments": [
+    15574449,
+    7508508
+   ],
+   "reproducible_peaks|conservative IDR thresholded peaks": [
+    41017
+   ],
+   "self_consistency_ratio|IDR thresholded peaks": [
+    1.2952455627628483
+   ],
+   "rescue_ratio|IDR thresholded peaks": [
+    1.0227954262866616
+   ],
+   "reproducible_peaks|IDR thresholded peaks": [
+    41952,
+    28058,
+    36342
+   ],
+   "frip|IDR thresholded peaks": [
+    0.15815209463848154,
+    0.18162729532951152,
+    0.13398875298895005
+   ]
+  }
+ },
+ {
+  "cell": "gm12878",
+  "track": "polr2a",
+  "experiment": "ENCSR000BGD",
+  "assay": "TF ChIP-seq",
+  "replicates": "1,2",
+  "lab": "Richard Myers, HAIB",
+  "audit": {
+   "ERROR": [],
+   "NOT_COMPLIANT": [],
+   "WARNING": [
+    "inconsistent control read length",
+    "low read depth",
+    "low read length",
+    "mild to moderate bottlenecking"
+   ]
+  },
+  "metrics": {
+   "mapped_reads|unfiltered alignments": [
+    35247577,
+    33453386
+   ],
+   "usable_fragments|alignments": [
+    20235909,
+    20099060,
+    20980676,
+    18834931
+   ],
+   "mapped_reads|alignments": [
+    20235909,
+    18834931
+   ],
+   "NSC|alignments": [
+    3.26915,
+    2.433533,
+    2.427519,
+    3.164774
+   ],
+   "RSC|alignments": [
+    1.126588,
+    1.114221,
+    1.1191,
+    1.11888
+   ],
+   "NRF|alignments": [
+    0.824432,
+    0.813826,
+    0.815684,
+    0.826987
+   ],
+   "PBC2|alignments": [
+    11.476248,
+    10.617542,
+    10.970715,
+    11.342823
+   ],
+   "PBC1|alignments": [
+    0.883066,
+    0.873913,
+    0.877213,
+    0.882791
+   ],
+   "frip|IDR thresholded peaks": [
+    0.2980052227920996,
+    0.3283109670515476,
+    0.35508304594036566
+   ],
+   "reproducible_peaks|IDR thresholded peaks": [
+    35895,
+    35935,
+    44729
+   ],
+   "frip|conservative IDR thresholded peaks": [
+    0.351002650971737,
+    0.36507698102052066,
+    0.36507698102052066
+   ],
+   "reproducible_peaks|conservative IDR thresholded peaks": [
+    42877
+   ],
+   "rescue_ratio|conservative IDR thresholded peaks": [
+    1.0678751720972923,
+    1.0678751720972923
+   ],
+   "self_consistency_ratio|conservative IDR thresholded peaks": [
+    1.0170429515418502,
+    1.0170429515418502
+   ],
+   "frip|optimal IDR thresholded peaks": [
+    0.36507698102052066,
+    0.36507698102052066
+   ],
+   "rescue_ratio|optimal IDR thresholded peaks": [
+    1.0678751720972923,
+    1.0678751720972923
+   ],
+   "self_consistency_ratio|optimal IDR thresholded peaks": [
+    1.0170429515418502,
+    1.0170429515418502
+   ],
+   "self_consistency_ratio|IDR thresholded peaks": [
+    1.0011143613316618
+   ],
+   "rescue_ratio|IDR thresholded peaks": [
+    1.0431933204282016
+   ]
+  }
+ },
+ {
+  "cell": "gm12878",
+  "track": "h3k27ac",
+  "experiment": "ENCSR000AKC",
+  "assay": "Histone ChIP-seq",
+  "replicates": "1,2",
+  "lab": "Bradley Bernstein, Broad",
+  "audit": {
+   "ERROR": [],
+   "NOT_COMPLIANT": [
+    "control insufficient read depth",
+    "insufficient read depth"
+   ],
+   "WARNING": [
+    "control low read depth"
+   ]
+  },
+  "metrics": {
+   "usable_fragments|alignments": [
+    6441401,
+    5503616,
+    5756711,
+    6941456
+   ],
+   "NRF|alignments": [
+    0.965274,
+    0.972738,
+    0.969676,
+    0.960773
+   ],
+   "RSC|alignments": [
+    1.302682,
+    1.288603,
+    1.346573,
+    1.358323
+   ],
+   "PBC2|alignments": [
+    31.019107,
+    37.75673,
+    33.846064,
+    26.086187
+   ],
+   "PBC1|alignments": [
+    0.967244,
+    0.973149,
+    0.970082,
+    0.961292
+   ],
+   "NSC|alignments": [
+    1.411778,
+    1.466004,
+    1.50605,
+    1.456175
+   ],
+   "mapped_reads|unfiltered alignments": [
+    10619698,
+    7204636
+   ],
+   "mapped_reads|alignments": [
+    5756711,
+    6941456
+   ],
+   "self_consistency_ratio|pseudoreplicated peaks": [
+    1.1111346048124497
+   ],
+   "rescue_ratio|pseudoreplicated peaks": [
+    1.0235249261271566
+   ],
+   "reproducible_peaks|pseudoreplicated peaks": [
+    53689,
+    52550,
+    47294
+   ],
+   "frip|pseudoreplicated peaks": [
+    0.5348071891006001,
+    0.5226556215295466,
+    0.5103870942974209
+   ],
+   "frip|replicated peaks": [
+    0.5309995791550569,
+    0.5323521890994188,
+    0.5309995791550569
+   ],
+   "reproducible_peaks|replicated peaks": [
+    52455
+   ]
+  }
+ },
+ {
+  "cell": "gm12878",
+  "track": "h3k4me3",
+  "experiment": "ENCSR057BWO",
+  "assay": "Histone ChIP-seq",
+  "replicates": "1,2",
+  "lab": "Bradley Bernstein, Broad",
+  "audit": {
+   "ERROR": [],
+   "NOT_COMPLIANT": [],
+   "WARNING": [
+    "missing controlled_by"
+   ]
+  },
+  "metrics": {
+   "frip|replicated peaks": [
+    0.13321513418728154,
+    0.13321513418728154,
+    0.1305608860982835
+   ],
+   "usable_fragments|alignments": [
+    36652204,
+    36973986,
+    28589486,
+    28359546
+   ],
+   "NRF|alignments": [
+    0.934969,
+    0.935048,
+    0.962829,
+    0.962553
+   ],
+   "RSC|alignments": [
+    1.249737,
+    1.125429,
+    1.135448,
+    1.500141
+   ],
+   "PBC2|alignments": [
+    15.57151,
+    15.59471,
+    27.534891,
+    27.4901
+   ],
+   "PBC1|alignments": [
+    0.935803,
+    0.935832,
+    0.963528,
+    0.963493
+   ],
+   "NSC|alignments": [
+    1.053272,
+    1.065978,
+    1.032884,
+    1.029129
+   ],
+   "mapped_reads|alignments": [
+    36973986,
+    28589486
+   ],
+   "mapped_reads|unfiltered alignments": [
+    34001182,
+    45994648
+   ],
+   "reproducible_peaks|pseudoreplicated peaks": [
+    44368,
+    43428,
+    28689
+   ],
+   "frip|pseudoreplicated peaks": [
+    0.15601936994296475,
+    0.13639649834285775,
+    0.08107456006729187
+   ],
+   "self_consistency_ratio|pseudoreplicated peaks": [
+    1.5465160863048555
+   ],
+   "rescue_ratio|pseudoreplicated peaks": [
+    1.2033583640444456
+   ],
+   "reproducible_peaks|replicated peaks": [
+    36089
+   ]
+  }
+ },
+ {
+  "cell": "hepg2",
+  "track": "atac",
+  "experiment": "ENCSR291GJU",
+  "assay": "ATAC-seq",
+  "replicates": "1,2,3",
+  "lab": "Michael Snyder, Stanford",
+  "audit": {
+   "ERROR": [],
+   "NOT_COMPLIANT": [],
+   "WARNING": [
+    "mild to moderate bottlenecking",
+    "moderate library complexity"
+   ]
+  },
+  "metrics": {
+   "reproducible_peaks|replicated peaks": [
+    271427,
+    271427,
+    271427
+   ],
+   "frip|replicated peaks": [
+    0.4467688037426282,
+    0.447330107628365,
+    0.4463176773044471
+   ],
+   "frip|pseudoreplicated peaks": [
+    0.43027372068249653,
+    0.3921958048443526,
+    0.4709027871759349,
+    0.45214004672897135
+   ],
+   "reproducible_peaks|pseudoreplicated peaks": [
+    262519,
+    252858,
+    266246,
+    279739
+   ],
+   "reproducible_peaks|IDR thresholded peaks": [
+    184449,
+    169501,
+    185868,
+    198597,
+    198597,
+    209140
+   ],
+   "frip|IDR thresholded peaks": [
+    0.3829468995454112,
+    0.3416842664074143,
+    0.4186449421131504,
+    0.4001845682824558,
+    0.3970320459911668,
+    0.40864006577636325
+   ],
+   "NRF|alignments": [
+    0.898935,
+    0.813992,
+    0.890721
+   ],
+   "PBC2|alignments": [
+    10.597947,
+    5.513646,
+    9.846935
+   ],
+   "PBC1|alignments": [
+    0.903991,
+    0.819513,
+    0.896252
+   ],
+   "usable_fragments|alignments": [
+    93808200,
+    96480203,
+    105920129
+   ],
+   "mapped_reads|alignments": [
+    187616400,
+    192960406,
+    211840258
+   ],
+   "tss_enrichment|alignments": [
+    14.151664598215575,
+    14.965541907384093,
+    14.482078150392338
+   ],
+   "mapped_reads|unfiltered alignments": [
+    253539419,
+    296188729,
+    282743054
+   ],
+   "reproducible_peaks|conservative IDR thresholded peaks": [
+    198597
+   ],
+   "frip|conservative IDR thresholded peaks": [
+    0.4007017140883707
+   ],
+   "self_consistency_ratio|pseudoreplicated peaks": [
+    1.0529467131749837
+   ],
+   "rescue_ratio|pseudoreplicated peaks": [
+    1.03062333518773
+   ],
+   "self_consistency_ratio|IDR thresholded peaks": [
+    1.0965599023014614
+   ],
+   "rescue_ratio|IDR thresholded peaks": [
+    1.0530874081683006
+   ]
+  }
+ },
+ {
+  "cell": "hepg2",
+  "track": "dnase",
+  "experiment": "ENCSR094FWH",
+  "assay": "DNase-seq",
+  "replicates": "2",
+  "lab": "John Stamatoyannopoulos, UW",
+  "audit": {
+   "ERROR": [],
+   "NOT_COMPLIANT": [],
+   "WARNING": []
+  },
+  "metrics": {}
+ },
+ {
+  "cell": "hepg2",
+  "track": "ctcf",
+  "experiment": "ENCSR607XFI",
+  "assay": "TF ChIP-seq",
+  "replicates": "1,2",
+  "lab": "Richard Myers, HAIB",
+  "audit": {
+   "ERROR": [],
+   "NOT_COMPLIANT": [],
+   "WARNING": [
+    "mild to moderate bottlenecking",
+    "missing genetic modification reagents",
+    "moderate library complexity"
+   ]
+  },
+  "metrics": {
+   "frip|IDR thresholded peaks": [
+    0.3255795177246698,
+    0.32246117064960583,
+    0.3255795177246698,
+    0.2824447389838976,
+    0.32246117064960583,
+    0.2824447389838976
+   ],
+   "reproducible_peaks|IDR thresholded peaks": [
+    51737,
+    68189,
+    51737,
+    58326,
+    68189,
+    58326
+   ],
+   "mapped_reads|unfiltered alignments": [
+    34677346,
+    39723408
+   ],
+   "self_consistency_ratio|IDR thresholded peaks": [
+    1.1273556642248295,
+    1.1273556642248295
+   ],
+   "rescue_ratio|IDR thresholded peaks": [
+    1.0067174535683703,
+    1.0067174535683703
+   ],
+   "reproducible_peaks|conservative IDR thresholded peaks": [
+    67734,
+    67734
+   ],
+   "frip|conservative IDR thresholded peaks": [
+    0.32085809157616724,
+    0.32085809157616724
+   ],
+   "NSC|alignments": [
+    6.7921,
+    6.025089
+   ],
+   "RSC|alignments": [
+    1.449761,
+    1.55366
+   ],
+   "NRF|alignments": [
+    0.755914,
+    0.723901
+   ],
+   "PBC2|alignments": [
+    6.100405,
+    5.632813
+   ],
+   "PBC1|alignments": [
+    0.804876,
+    0.788788
+   ],
+   "usable_fragments|alignments": [
+    20448900,
+    22250179
+   ],
+   "mapped_reads|alignments": [
+    20448900,
+    22250179
+   ]
+  }
+ },
+ {
+  "cell": "hepg2",
+  "track": "polr2a",
+  "experiment": "ENCSR000EEM",
+  "assay": "TF ChIP-seq",
+  "replicates": "1,2",
+  "lab": "Michael Snyder, Stanford",
+  "audit": {
+   "ERROR": [],
+   "NOT_COMPLIANT": [],
+   "WARNING": [
+    "low read depth",
+    "low read length"
+   ]
+  },
+  "metrics": {
+   "reproducible_peaks|IDR thresholded peaks": [
+    23732,
+    29768,
+    23630
+   ],
+   "frip|IDR thresholded peaks": [
+    0.1310951554027714,
+    0.1375033327811578,
+    0.11402961352102897
+   ],
+   "mapped_reads|unfiltered alignments": [
+    19011072,
+    23303512
+   ],
+   "NRF|alignments": [
+    0.950198,
+    0.952533,
+    0.950872,
+    0.953297
+   ],
+   "PBC2|alignments": [
+    34.059292,
+    34.180692,
+    33.457449,
+    33.399994
+   ],
+   "PBC1|alignments": [
+    0.964354,
+    0.965088,
+    0.96391,
+    0.964511
+   ],
+   "usable_fragments|alignments": [
+    17445477,
+    14108500,
+    16240958,
+    13262096
+   ],
+   "mapped_reads|alignments": [
+    17445477,
+    14108500
+   ],
+   "NSC|alignments": [
+    1.647172,
+    1.749979,
+    1.458086,
+    1.580783
+   ],
+   "RSC|alignments": [
+    1.255806,
+    1.270945,
+    1.202484,
+    1.214209
+   ],
+   "self_consistency_ratio|IDR thresholded peaks": [
+    1.0043165467625899
+   ],
+   "rescue_ratio|IDR thresholded peaks": [
+    1.0433929197336138
+   ],
+   "reproducible_peaks|conservative IDR thresholded peaks": [
+    28530
+   ],
+   "frip|conservative IDR thresholded peaks": [
+    0.13528494363800797
+   ]
+  }
+ },
+ {
+  "cell": "hepg2",
+  "track": "h3k27ac",
+  "experiment": "ENCSR000AMO",
+  "assay": "Histone ChIP-seq",
+  "replicates": "1,2,3",
+  "lab": "Bradley Bernstein, Broad",
+  "audit": {
+   "ERROR": [
+    "extremely low read length"
+   ],
+   "NOT_COMPLIANT": [
+    "insufficient read depth"
+   ],
+   "WARNING": [
+    "inconsistent control read length",
+    "inconsistent platforms",
+    "low read length",
+    "matching md5 sums",
+    "mild to moderate bottlenecking",
+    "missing controlled_by",
+    "mixed read lengths",
+    "mixed run types"
+   ]
+  },
+  "metrics": {
+   "frip|replicated peaks": [
+    0.3406017657898287,
+    0.3428111961785984,
+    0.34092306019277124,
+    0.5831291551370813,
+    0.5831291551370813,
+    0.5740825708958753
+   ],
+   "reproducible_peaks|replicated peaks": [
+    42465,
+    42465,
+    42465,
+    48298
+   ],
+   "usable_fragments|alignments": [
+    7146623,
+    39563415,
+    4754166,
+    5043120,
+    6641517,
+    7146623,
+    5043120
+   ],
+   "mapped_reads|alignments": [
+    7146623,
+    39563415,
+    5043120,
+    7146623,
+    5043120
+   ],
+   "NRF|alignments": [
+    0.93292,
+    0.866469,
+    0.9576,
+    0.956669,
+    0.938865,
+    0.93292,
+    0.956669
+   ],
+   "PBC2|alignments": [
+    15.539661,
+    8.610707,
+    25.413727,
+    24.917419,
+    17.089218,
+    15.539661,
+    24.917419
+   ],
+   "PBC1|alignments": [
+    0.934402,
+    0.876702,
+    0.959191,
+    0.958343,
+    0.940278,
+    0.934402,
+    0.958343
+   ],
+   "NSC|alignments": [
+    1.790236,
+    1.509051,
+    1.949257,
+    2.042832,
+    1.701283,
+    1.790236,
+    2.042832
+   ],
+   "RSC|alignments": [
+    1.537667,
+    1.555129,
+    1.29722,
+    1.381104,
+    1.441639,
+    1.537667,
+    1.381104
+   ],
+   "mapped_reads|unfiltered alignments": [
+    57435398,
+    9147214,
+    6126791,
+    6126791,
+    9147214
+   ],
+   "frip|pseudoreplicated peaks": [
+    0.5991683719602151,
+    0.5275532233895646,
+    0.26663989951322453,
+    0.35242483173683814,
+    0.5275532233895646,
+    0.5776570515063361,
+    0.5991683719602151
+   ],
+   "reproducible_peaks|pseudoreplicated peaks": [
+    46326,
+    49257,
+    43867,
+    50937,
+    49257,
+    50759,
+    46326
+   ],
+   "self_consistency_ratio|pseudoreplicated peaks": [
+    1.1228714067522283,
+    1.063269006605362
+   ],
+   "rescue_ratio|pseudoreplicated peaks": [
+    1.1995054750971388,
+    1.050954490869187
+   ]
+  }
+ },
+ {
+  "cell": "hepg2",
+  "track": "h3k4me3",
+  "experiment": "ENCSR575RRX",
+  "assay": "Histone ChIP-seq",
+  "replicates": "1,2",
+  "lab": "Bradley Bernstein, Broad",
+  "audit": {
+   "ERROR": [],
+   "NOT_COMPLIANT": [],
+   "WARNING": [
+    "low read depth",
+    "low read length",
+    "mild to moderate bottlenecking",
+    "missing controlled_by",
+    "mixed read lengths"
+   ]
+  },
+  "metrics": {
+   "usable_fragments|alignments": [
+    19697134,
+    14016645,
+    20839229,
+    14348916
+   ],
+   "NRF|alignments": [
+    0.951394,
+    0.902852,
+    0.950785,
+    0.831995
+   ],
+   "RSC|alignments": [
+    1.245964,
+    1.192465,
+    1.257247,
+    1.065431
+   ],
+   "PBC2|alignments": [
+    21.270533,
+    10.119175,
+    21.35913,
+    5.644707
+   ],
+   "PBC1|alignments": [
+    0.952297,
+    0.902741,
+    0.952347,
+    0.828705
+   ],
+   "NSC|alignments": [
+    1.201457,
+    1.068592,
+    1.206458,
+    1.068011
+   ],
+   "frip|replicated peaks": [
+    0.2059445190051225,
+    0.2059445190051225,
+    0.1980402490668377
+   ],
+   "mapped_reads|alignments": [
+    20839229,
+    14348916
+   ],
+   "frip|pseudoreplicated peaks": [
+    0.23359803762413667,
+    0.12137091052731788,
+    0.20076994681021124
+   ],
+   "reproducible_peaks|pseudoreplicated peaks": [
+    30747,
+    32436,
+    34572
+   ],
+   "mapped_reads|unfiltered alignments": [
+    26089470,
+    22054816
+   ],
+   "self_consistency_ratio|pseudoreplicated peaks": [
+    1.0549321885061957
+   ],
+   "rescue_ratio|pseudoreplicated peaks": [
+    1.086384061842064
+   ],
+   "reproducible_peaks|replicated peaks": [
+    31823
+   ]
+  }
+ }
+]

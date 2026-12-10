@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>regulome workbench</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Cpath d=%22M1 13 L4 9 L7 11 L10 3 L13 8 L15 6%22 fill=%22none%22 stroke=%22%23257de0%22 stroke-width=%222%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">regulome <span>workbench</span></div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" id="t-locus" aria-controls="tab-locus" aria-selected="true">Locus tracks</button>
+    <button role="tab" id="t-variants" aria-controls="tab-variants" aria-selected="false">Variant scorer</button>
+    <button role="tab" id="t-retrain" aria-controls="tab-retrain" aria-selected="false">Retraining</button>
+  </nav>
+  <button id="theme" class="ghost" type="button" aria-label="Switch light or dark theme">Theme</button>
+</header>
+
+<main>
+<!-- ============================================================ locus -->
+<section id="tab-locus" class="tab" role="tabpanel" aria-labelledby="t-locus">
+  <form id="locus-form" class="panel controls" autocomplete="off">
+    <h2>Predict a locus</h2>
+    <label>Bundle <select id="locus-bundle" name="bundle"></select></label>
+    <div id="locus-bundle-info" class="bundle-info"></div>
+
+    <fieldset class="seg">
+      <legend>Input</legend>
+      <label><input type="radio" name="mode" value="locus" checked> Genomic locus</label>
+      <label><input type="radio" name="mode" value="sequence"> Paste sequence</label>
+    </fieldset>
+
+    <div id="locus-inputs">
+      <div class="row2">
+        <label>Chromosome <select id="locus-chrom"></select></label>
+        <label>Center <input id="locus-center" inputmode="numeric" placeholder="127,736,231"></label>
+      </div>
+      <div class="examples" id="locus-examples"></div>
+    </div>
+    <div id="seq-inputs" hidden>
+      <label>Sequence (FASTA or raw) <textarea id="locus-seq" rows="6" spellcheck="false"
+        placeholder="exactly the model's input length"></textarea></label>
+      <p class="hint" id="seq-len"></p>
+    </div>
+
+    <div id="atac-inputs" hidden>
+      <label>ATAC input <select id="locus-atac"></select></label>
+      <input id="locus-atac-path" placeholder="path or URL to an ATAC bigWig" hidden>
+      <p class="hint">This bundle reads measured ATAC for the cell type you want; it predicts the other tracks.</p>
+    </div>
+
+    <button class="primary" type="submit" id="locus-go">Predict</button>
+    <p class="error" id="locus-error" role="alert"></p>
+  </form>
+
+  <div class="panel results" id="locus-results">
+    <div class="empty" id="locus-empty">
+      <p>Pick a bundle and a locus, then Predict. Each track is drawn with its seed mean and, for multi-seed
+      bundles, a band of ± one standard deviation across seeds.</p>
+    </div>
+    <div id="locus-out" hidden>
+      <div class="result-head">
+        <div>
+          <h2 id="locus-title"></h2>
+          <p class="sub" id="locus-sub"></p>
+        </div>
+        <div class="actions">
+          <button type="button" class="ghost" data-export="bigwig">Download bigWig (.zip)</button>
+          <button type="button" class="ghost" data-export="npz">Download .npz</button>
+        </div>
+      </div>
+      <p class="banner" id="locus-split"></p>
+      <div class="legend" id="locus-legend"></div>
+      <div class="chart" id="locus-chart"></div>
+      <details class="table-view">
+        <summary>Table view</summary>
+        <table id="locus-table"></table>
+      </details>
+      <p class="hint" id="locus-note"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ variants -->
+<section id="tab-variants" class="tab" role="tabpanel" aria-labelledby="t-variants" hidden>
+  <form id="var-form" class="panel controls" autocomplete="off">
+    <h2>Score variants</h2>
+    <label>Bundle <select id="var-bundle" name="bundle"></select></label>
+    <div id="var-bundle-info" class="bundle-info"></div>
+    <label>Variants <textarea id="var-text" name="text" rows="8" spellcheck="false"
+      placeholder="chr8:127736200 G>A&#10;chr9 130714000 . C T&#10;(one per line, or VCF records)"></textarea></label>
+    <label class="file">VCF file <input type="file" id="var-file" name="file" accept=".vcf,.txt,.tsv"></label>
+    <label>Window for the effect
+      <select id="var-radius" name="radius">
+        <option value="64">± 64 bp</option><option value="128" selected>± 128 bp (tiers measured here)</option>
+        <option value="256">± 256 bp</option><option value="512">± 512 bp</option>
+      </select>
+    </label>
+    <fieldset class="research" id="var-research" hidden>
+      <legend>Research mode</legend>
+      <label>Cell type <select id="var-cell"><option value="">Off: effect tiers only</option></select></label>
+      <label>Experiment budget (variants you can test) <input id="var-budget" type="number" min="1" max="2000" value="50"></label>
+      <p class="hint">Adds the ENCODE ChromBPNet model of the cell type and a combiner fit on chr8 MPRA data. Each
+        variant gets a probability of a measurable allelic effect and a trust label; the top of the list is sized
+        to your budget, with the expected number of real effects in it.</p>
+    </fieldset>
+    <button class="primary" type="submit" id="var-go">Score</button>
+    <button class="ghost small" type="button" id="var-example">Load example variants</button>
+    <p class="error" id="var-error" role="alert"></p>
+    <p class="hint">Only SNVs are scored. Effects are the change in predicted signal (log scale) near the
+      variant, averaged over seeds and both strands.</p>
+  </form>
+
+  <div class="panel results">
+    <div class="empty" id="var-empty">
+      <p>Paste variants or upload a VCF. Each SNV gets a predicted effect per track, the spread across seeds,
+      and an effect tier whose meaning was measured on held-out MPRA data (below).</p>
+    </div>
+    <div id="var-out" hidden>
+      <div class="result-head">
+        <div>
+          <h2 id="var-title"></h2>
+          <p class="sub" id="var-sub"></p>
+        </div>
+        <div class="actions"><button type="button" class="ghost" id="var-download">Download TSV</button></div>
+      </div>
+      <div class="tiles" id="var-tiles"></div>
+
+      <div class="filters">
+        <label>Minimum |effect| <input type="range" id="f-mu" min="0" max="100" step="1" value="0">
+          <output id="f-mu-out">0</output></label>
+        <label>Maximum seed spread <input type="range" id="f-sd" min="0" max="100" step="1" value="100">
+          <output id="f-sd-out">off</output></label>
+        <label class="check"><input type="checkbox" id="f-train"> Hide training chromosomes</label>
+        <label class="check" id="f-trust-wrap" hidden><input type="checkbox" id="f-trust"> Validated only</label>
+      </div>
+      <p class="caveat" id="sd-caveat" hidden>Filtering on seed spread is not recommended. On the chr9 MPRA
+        test, keeping the variants the seeds agreed on lowered the share of real effects below a random
+        filter (chart below).</p>
+      <div class="chart small" id="var-coverage"></div>
+
+      <div class="table-wrap"><table id="var-table" class="data"></table></div>
+      <p class="hint" id="var-count"></p>
+
+      <div id="var-detail" hidden>
+        <div class="result-head">
+          <div><h3 id="detail-title"></h3><p class="sub" id="detail-sub"></p></div>
+          <button type="button" class="ghost small" id="detail-close">Close</button>
+        </div>
+        <div class="legend" id="detail-legend"></div>
+        <div class="chart" id="detail-chart"></div>
+      </div>
+    </div>
+
+    <div class="evidence" id="evidence">
+      <h3>What the tiers mean (measured, not assumed)</h3>
+      <p class="sub" id="ev-sub"></p>
+      <table class="data" id="ev-tiers"></table>
+      <h3>Risk–coverage on the chr9 test set</h3>
+      <p class="sub">Share of variants that are real allelic effects in the MPRA (emVars), among the variants kept
+        by each filter, as the filter keeps fewer. Filtering by effect size raises it; filtering by seed agreement
+        lowers it below a random filter.</p>
+      <div class="legend" id="rc-legend"></div>
+      <div class="chart-row" id="rc-charts"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ retrain -->
+<section id="tab-retrain" class="tab" role="tabpanel" aria-labelledby="t-retrain" hidden>
+  <form id="rt-form" class="panel controls" autocomplete="off">
+    <h2>Retrain and promote</h2>
+    <p class="hint">Runs <code>modal run modal_app/train.py::retrain</code> with your Modal token. The dry run
+      checks the data and estimates the cost without using a GPU.</p>
+    <label>Training config <select id="rt-config" name="config"></select></label>
+    <label>Warm start from (volume path) <input name="init_from" value="runs/final/final_100k"></label>
+    <label>Incumbent to beat <input name="incumbent" value="runs/final/final_100k"></label>
+    <div class="row2">
+      <label>Seeds <input name="seeds" value="0,1,2"></label>
+      <label>Kind <select name="kind"><option>sequence</option><option>dna+atac</option></select></label>
+    </div>
+    <div class="row2">
+      <label>Head-only steps <input name="freeze_steps" type="number" value="1000" min="0"></label>
+      <label>Total steps <input name="steps" type="number" value="5000" min="100"></label>
+    </div>
+    <div class="row2">
+      <label>Peak learning rate <input name="lr" value="3e-4"></label>
+      <label>ATAC dropout <input name="aux_dropout" type="number" value="0" min="0" max="0.9" step="0.05"></label>
+    </div>
+    <label>Manifest (data identity check) <input name="manifest" value="manifests/k562.tsv"></label>
+    <label>Run tag <input name="tag" value="retrain" pattern="[A-Za-z0-9_\-]+"></label>
+    <button class="primary" type="submit" id="rt-dry">Dry run: checks and cost</button>
+    <div class="spend" id="rt-spend">
+      <label>Type the run tag to confirm a paid run <input id="rt-confirm" autocomplete="off"></label>
+      <button class="danger" type="button" id="rt-go">Train, evaluate and decide</button>
+      <p class="hint" id="rt-spend-hint"></p>
+    </div>
+    <p class="error" id="rt-error" role="alert"></p>
+  </form>
+
+  <div class="panel results">
+    <ol class="pipeline" id="rt-pipeline">
+      <li data-step="preflight"><b>Pre-flight</b><span>data identity, held-out chromosomes, warm-start leakage, paralog mask, replicate ceiling</span></li>
+      <li data-step="estimate"><b>Cost estimate</b><span>from the measured cost of the 100k-step run</span></li>
+      <li data-step="train"><b>Fine-tune each seed</b><span>head-only steps, then the whole model; warmup and cosine decay</span></li>
+      <li data-step="eval"><b>Held-out evaluation</b><span>share of the replicate ceiling on the validation chromosome, 1 Mb block bootstrap against the incumbent</span></li>
+      <li data-step="decide"><b>Promote or keep</b><span>every seed better (95% CI above 0) and calibrated within 0.8–1.25</span></li>
+    </ol>
+    <div id="rt-checks" class="checks"></div>
+    <div id="rt-estimate" class="estimate" hidden></div>
+    <div id="rt-decision" class="decision" hidden></div>
+    <details class="log" id="rt-log-wrap"><summary>Log</summary><pre id="rt-log"></pre></details>
+    <h3>Past decisions</h3>
+    <div id="rt-history"><p class="hint">None yet: decisions are written to results/&lt;tag&gt;.json by paid runs.</p></div>
+  </div>
+</section>
+</main>
+
+<div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+<script src="/static/charts.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

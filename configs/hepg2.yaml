@@ -1,0 +1,33 @@
+# HepG2: the 6 tracks shared across cell types, for the cross-cell model (K562-only TFs dropped).
+# Which ENCODE data to train on. `regulome manifest` resolves this to exact file accessions
+# (manifests/hepg2.tsv), which are committed so every later step is pinned.
+cell_type: HepG2
+assembly: GRCh38
+
+# Experiment choice when several match: fewest ERROR audits, then fewest NOT_COMPLIANT,
+# then most biological replicates, then most recently released. Pin one with `experiment:`.
+# Files are taken only from the experiment's default (current) analysis.
+tracks:
+  - {name: atac,    assay: ATAC-seq,         output_type: fold change over control}
+  # DNase: no pooled track exists (one replicate is used, see the manifest warning). The cross-cell model
+  # does not use DNase; it is kept so the 6-track schema matches K562.
+  - {name: dnase,   assay: DNase-seq,        output_type: read-depth normalized signal}
+  - {name: ctcf,    assay: TF ChIP-seq,      target: CTCF,    output_type: fold change over control}
+  - {name: polr2a,  assay: TF ChIP-seq,      target: POLR2A,  output_type: fold change over control}
+  - {name: h3k27ac, assay: Histone ChIP-seq, target: H3K27ac, output_type: fold change over control}
+  - {name: h3k4me3, assay: Histone ChIP-seq, target: H3K4me3, output_type: fold change over control}
+
+# Extra files by accession.
+references:
+  blacklist: ENCFF356LFX       # ENCODE GRCh38 exclusion list (Amemiya et al. 2019)
+
+genome:
+  # UCSC hg38 analysis set: same coordinates as ENCODE GRCh38, with false duplications masked.
+  url: https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/analysisSet/hg38.analysisSet.fa.gz
+
+dataset:
+  bin_size: 32                  # target resolution stored on disk (models can pool to 128 bp)
+  chroms_dev: [chr21, chr22]    # local development slice
+  chroms_all: [chr1, chr2, chr3, chr4, chr5, chr6, chr7, chr8, chr9, chr10, chr11, chr12,
+               chr13, chr14, chr15, chr16, chr17, chr18, chr19, chr20, chr21, chr22, chrX]
+  split: {valid: [chr8], test: [chr9]}   # held-out chromosomes; everything else trains

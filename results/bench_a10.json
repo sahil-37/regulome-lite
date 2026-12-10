@@ -1,0 +1,79 @@
+{
+ "gpu": "NVIDIA A10",
+ "usd_per_hour": 1.623024,
+ "results": [
+  {
+   "name": "fp32",
+   "train.precision": "fp32",
+   "train.tf32": false,
+   "train.batch_size": 8,
+   "warmup_s": 13.479379892349243,
+   "samples_per_s": 11.198736419835136,
+   "data_wait_frac": 0.00039437930393532476,
+   "step_ms": 714.3663088480631,
+   "peak_mem_gb": 7.45680896,
+   "usd_per_1k_samples": 0.0402581133351326
+  },
+  {
+   "name": "tf32",
+   "train.precision": "fp32",
+   "train.tf32": true,
+   "train.batch_size": 8,
+   "warmup_s": 8.282801866531372,
+   "samples_per_s": 12.310758372429657,
+   "data_wait_frac": 0.0004209319675173922,
+   "step_ms": 649.83811378479,
+   "peak_mem_gb": 7.45680896,
+   "usd_per_1k_samples": 0.03662162690234184
+  },
+  {
+   "name": "bf16 (current run)",
+   "train.precision": "bf16",
+   "train.batch_size": 8,
+   "warmup_s": 4.361454248428345,
+   "samples_per_s": 55.64585497283304,
+   "data_wait_frac": 0.0017888345985818677,
+   "step_ms": 143.76632372538248,
+   "peak_mem_gb": 4.432331776,
+   "usd_per_1k_samples": 0.008101951173543929
+  },
+  {
+   "name": "bf16+compile",
+   "train.precision": "bf16",
+   "train.batch_size": 8,
+   "train.compile": true,
+   "warmup_s": 34.39142203330994,
+   "samples_per_s": 65.60881040248182,
+   "data_wait_frac": 0.0015672992306435905,
+   "step_ms": 121.93484306335449,
+   "peak_mem_gb": 2.465127424,
+   "usd_per_1k_samples": 0.006871638080835342
+  },
+  {
+   "name": "bf16+compile+fused b16",
+   "train.precision": "bf16",
+   "train.batch_size": 16,
+   "train.compile": true,
+   "train.fused_adam": true,
+   "warmup_s": 35.67536807060242,
+   "samples_per_s": 65.7357279092315,
+   "data_wait_frac": 0.0008820092767536991,
+   "step_ms": 243.3988412221273,
+   "peak_mem_gb": 4.861230592,
+   "usd_per_1k_samples": 0.006858370848536492
+  },
+  {
+   "name": "bf16+compile+fused b32",
+   "train.precision": "bf16",
+   "train.batch_size": 32,
+   "train.compile": true,
+   "train.fused_adam": true,
+   "warmup_s": 42.609214067459106,
+   "samples_per_s": 66.24528276525581,
+   "data_wait_frac": 0.000451892411140919,
+   "step_ms": 483.0532630284627,
+   "peak_mem_gb": 9.653607936,
+   "usd_per_1k_samples": 0.006805616659492253
+  }
+ ]
+}
