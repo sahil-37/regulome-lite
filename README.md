@@ -1090,7 +1090,8 @@ inside the promised 90% interval.
 ```bash
 conda env create -f environment.yml && conda activate regulome
 pip install -e .
-pytest                                    # offline tests: selection rules + dataset builder
+pytest --ignore=tests/test_dist.py        # offline tests on a synthetic genome, ~20 s (CI runs these on every push)
+pytest tests/test_dist.py                 # 2-process DDP/FSDP training on CPU; passes in CI on Linux, can hang on macOS
 regulome manifest configs/k562.yaml       # re-resolve (the committed manifest pins the result)
 regulome slice configs/k562.yaml          # chr21 + chr22 dev dataset -> data/k562_dev
 regulome qc data/k562_dev
