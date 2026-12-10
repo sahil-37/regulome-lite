@@ -83,24 +83,36 @@ class Combiner:
     sd: list = field(default_factory=list)
     w: list = field(default_factory=list)
     meta: dict = field(default_factory=dict)
+    recalibration: dict = field(default_factory=dict)   # {"x", "y": isotonic knots, "tau": list-level spread}
 
     def fit(self, X: pd.DataFrame, y: np.ndarray) -> Combiner:
         m = Logistic(self.lam).fit(X[self.features].to_numpy(float), np.asarray(y, float))
         self.mu, self.sd, self.w = m.mu.tolist(), m.sd.tolist(), m.w.tolist()
         return self
 
-    def predict(self, X: pd.DataFrame) -> np.ndarray:
+    def predict(self, X: pd.DataFrame, raw: bool = False) -> np.ndarray:
+        """P(effect). With a recalibration, the logistic output goes through its isotonic map, which keeps the
+        ranking (knots are interpolated) and changes only the probabilities; `raw` skips it."""
         Z = (X[self.features].to_numpy(float) - np.array(self.mu)) / np.array(self.sd)
         Z = np.nan_to_num(Z)                     # a missing feature sits at the training mean
-        return 1 / (1 + np.exp(-(self.w[0] + Z @ np.array(self.w[1:]))))
+        p = 1 / (1 + np.exp(-(self.w[0] + Z @ np.array(self.w[1:]))))
+        if raw or not self.recalibration:
+            return p
+        return np.interp(p, self.recalibration["x"], self.recalibration["y"])
+
+    @property
+    def tau(self) -> float:
+        return float(self.recalibration.get("tau", 0.0))
 
     def to_json(self) -> dict:
-        return {"features": self.features, "lam": self.lam, "mu": self.mu, "sd": self.sd, "w": self.w,
-                "meta": self.meta}
+        d = {"features": self.features, "lam": self.lam, "mu": self.mu, "sd": self.sd, "w": self.w, "meta": self.meta}
+        if self.recalibration:
+            d["recalibration"] = self.recalibration
+        return d
 
     @classmethod
     def from_json(cls, d: dict) -> Combiner:
-        return cls(d["features"], d["lam"], d["mu"], d["sd"], d["w"], d.get("meta", {}))
+        return cls(d["features"], d["lam"], d["mu"], d["sd"], d["w"], d.get("meta", {}), d.get("recalibration", {}))
 
 
 # ---------------------------------------------------------------- budget, trust, direction
@@ -115,19 +127,30 @@ def poisson_binomial(p: np.ndarray) -> np.ndarray:
     return dist
 
 
-def expected_hits(p: np.ndarray, level: float = 0.9) -> dict:
-    """Expected count and central `level` interval of real effects among variants with probabilities p."""
-    dist = poisson_binomial(np.asarray(p, float))
-    cdf = np.cumsum(dist)
+def expected_hits(p: np.ndarray, level: float = 0.9, tau: float = 0.0) -> dict:
+    """Expected count and central `level` interval of real effects among variants with probabilities p.
+
+    tau = 0: the exact Poisson-binomial interval (variants independent, probabilities exact). tau > 0: the hit
+    rate of a whole list also varies by a factor with sd tau (genome-wide, lists from different chromosomes
+    differ by about 10% more than chance allows), so the variance is sum p(1-p) + tau^2 E^2, normal approx."""
+    p = np.asarray(p, float)
+    e = float(np.sum(p))
+    if tau > 0:
+        from statistics import NormalDist
+        sd = float(np.sqrt(np.sum(p * (1 - p)) + (tau * e) ** 2))
+        z = NormalDist().inv_cdf(1 - (1 - level) / 2)
+        lo, hi = max(0, int(np.floor(e - z * sd))), min(len(p), int(np.ceil(e + z * sd)))
+        return {"expected": e, "interval": [lo, hi], "level": level, "tau": tau}
+    cdf = np.cumsum(poisson_binomial(p))
     lo = int(np.searchsorted(cdf, (1 - level) / 2))
     hi = int(np.searchsorted(cdf, 1 - (1 - level) / 2))
-    return {"expected": float(np.sum(p)), "interval": [lo, hi], "level": level}
+    return {"expected": e, "interval": [lo, hi], "level": level}
 
 
-def budget(p: np.ndarray, n: int, level: float = 0.9) -> dict:
+def budget(p: np.ndarray, n: int, level: float = 0.9, tau: float = 0.0) -> dict:
     """The top n by probability, with the expected number of real effects among them."""
     order = np.argsort(-np.asarray(p, float), kind="mergesort")[:n]
-    return {"n": int(len(order)), "indices": order.tolist(), **expected_hits(np.asarray(p)[order], level)}
+    return {"n": int(len(order)), "indices": order.tolist(), **expected_hits(np.asarray(p)[order], level, tau)}
 
 
 def trust_label(cell_type: str, umap_k100: float, segdup: bool, has_cell_model: bool,
@@ -396,10 +419,9 @@ class Prioritizer:
             v[c] = ann[c].to_numpy()
         return v
 
-    @staticmethod
-    def budget(scored: pd.DataFrame, n: int, level: float = 0.9) -> dict:
+    def budget(self, scored: pd.DataFrame, n: int, level: float = 0.9) -> dict:
         p = scored.p_effect.fillna(-1).to_numpy()
-        b = budget(np.where(p < 0, 0, p), min(n, int((p >= 0).sum())), level)
+        b = budget(np.where(p < 0, 0, p), min(n, int((p >= 0).sum())), level, self.combiner.tau)
         b["ids"] = scored.iloc[b["indices"]].get("id", pd.Series(b["indices"])).tolist()
         return b
 

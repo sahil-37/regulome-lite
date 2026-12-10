@@ -987,7 +987,8 @@ What this means:
   pre-registered. Our ensemble's columns stay in the table for comparison, but they do not feed
   P(effect).
 - **The budget numbers can be trusted at 100 or more variants.** At the top 50 in HepG2, the
-  probabilities are too optimistic (27 real effects found vs 35 promised).
+  probabilities are too optimistic (27 real effects found vs 35 promised). The genome-wide check below
+  shows this happens on every chromosome, and fixes it.
 - **The trust gate passes only on the point estimate.** The "plausible" group (low mappability or
   segmental duplication) holds about 680 variants and 28 emVars per cell type, too few for a firm
   answer. It also has a lower base rate (4% vs 6–7%) and lower AP (K562 0.23 vs 0.34). The label
@@ -995,6 +996,77 @@ What this means:
   *ranking* is worse inside it.
 - **Direction:** among emVars where the two models agree on direction (73–77%), they are right 80–81% of the time.
   When they disagree, ChromBPNet is right 59–60% of the time.
+
+### Genome-wide, out of fold (phase 1.5)
+
+chr9 is only one chromosome. This check scores the rest of the MPRA, 370,343 variant tests on 21 more
+chromosomes, without retraining anything.
+
+- **Why it is fair:**
+  - The combiner was fit on chr8 only.
+  - ChromBPNet ships five folds, and each fold's test set is a different group of chromosomes. Each
+    variant is scored only by the fold whose test set holds its chromosome, so no model saw that
+    sequence in training.
+  - Our sequence model is left out, because it trained on these chromosomes.
+- **Set-up:** the Siraj 2024 core MPRA was lifted to hg38 and its alleles checked against the genome
+  (99.7% kept).
+- **Cost:** about 8 hours on the laptop GPU (Apple MPS), and $0.
+- **Code and results:** [scripts/genomewide_chrombpnet.py](scripts/genomewide_chrombpnet.py) writes
+  [results/platform_v1_genomewide.json](results/platform_v1_genomewide.json).
+- **What was decided in advance:** the analyses and the Platt recalibration. The isotonic fix below was
+  added after Platt failed. The script's docstring records both.
+
+**Ranking holds up.** Average precision (AP) by cell type, excluding chr8 and chr9:
+
+| | K562 | HepG2 |
+|---|---|---|
+| Variants (emVars) | 185,078 (12,293) | 185,265 (10,815) |
+| Combiner (ChromBPNet + annotations) | **0.272** | **0.210** |
+| ChromBPNet \|log2FC\| alone | 0.252 | 0.192 |
+| Annotations only | 0.094 | 0.087 |
+| Combiner − annotations (95% locus bootstrap CI) | +0.178 [+0.171, +0.186] | +0.123 [+0.116, +0.131] |
+| Sign of ChromBPNet effect matches the MPRA, among emVars | 74.6% | 72.4% |
+
+- **Every chromosome agrees.** The combiner beats annotations on all 22. Per-chromosome AP ranges from
+  0.23 to 0.37 in K562 and from 0.17 to 0.25 in HepG2.
+- **The trust labels now pass with confidence.** About 11,000 variants per cell type are *plausible*
+  (low mappability or segmental duplication), compared with about 680 on chr9. Top-decile enrichment is
+  4.07 vs 3.68 in K562 (difference CI [+0.02, +0.72]) and 3.81 vs 3.08 in HepG2 ([+0.40, +1.03]). The
+  ranking is measurably weaker outside the validated scope, which is what the label claims.
+
+**Calibration failed, and was fixed.** Each chromosome × cell type is treated as one list a user might
+bring, giving 44 lists per budget. For each list we ask whether the real-effect count in its top N falls
+inside the promised 90% interval.
+
+| Probabilities | Lists inside the 90% interval, top 50 / 100 / 200 / 500 | Real effects found vs promised, top 50 |
+|---|---|---|
+| As shipped (chr8 fit) | 20% / 39% / 57% / 50% | 1,217 vs 1,604 |
+| Platt scaling, cross-fit | 20% / 34% / 55% / 50% | 1,217 vs 1,617 |
+| Isotonic, cross-fit | 80% / 73% / 68% / 52% | 1,217 vs 1,274 |
+| **Isotonic + list-level spread, cross-fit (ships)** | **95% / 89% / 89% / 89%** | 1,217 vs 1,274 |
+
+"Cross-fit" means the map is fit on odd-numbered chromosomes and tested on even ones, and the reverse.
+
+- **There were two separate problems.**
+  - *The top of the list was overconfident.* The chr8 combiner promised about 1.3 times the real
+    effects its top 50 actually held, while deeper lists were about right. This is the HepG2 chr9 miss
+    again, now seen on every chromosome. Platt scaling has one slope and one intercept, so it cannot bend
+    only the top of the curve. Isotonic regression can. It keeps the ranking, so AP does not change,
+    and only the probabilities move.
+  - *Lists differ more than chance allows.* Even with the averages right, the real-effect rate of a
+    whole list varies by about ±10% from one chromosome to another (tau = 0.10). That spread is beyond
+    what independent coin flips would give, so the exact Poisson-binomial interval was too narrow. The
+    interval now adds that spread: variance = Σp(1−p) + tau²·E².
+- **chr9, held out from both fits, is inside on all 8 lists.** That includes HepG2's top 50: 25 found
+  against 29.1 expected, interval [21, 37].
+- **The cost is honesty about width.** A top-50 promise is now about ±8 rather than ±5.
+- **A per-cell-type isotonic map** was also tried (77% inside before the spread term). Global ships
+  because it is simpler and covered 89–95% at every budget. That choice was made after seeing these
+  numbers.
+- **What ships:** `bundles/platform-v1/prioritizer.json` now holds the isotonic map (88
+  knots) and tau. Both are fit on every scored chromosome except chr9: chr8 is not in the table, and
+  chr9 stays out so the record above stays clean. `scripts/genomewide_chrombpnet.py recalibrate`
+  writes them.
 
 ### In the workbench
 
@@ -1045,6 +1117,10 @@ regulome chrombpnet fetch K562 HEPG2     # ENCODE ChromBPNet models -> PyTorch (
 python scripts/score_chrombpnet_mpra.py  # ChromBPNet scores for the MPRA variants
 python scripts/platform_phase1.py freeze # fit the combiner on chr8; then `test` scores chr9 once
 regulome prioritize my.vcf --cell-type K562 --budget 100   # research mode from the CLI
+python scripts/genomewide_chrombpnet.py prepare      # MPRA off chr8/chr9 -> hg38 (needs data/genome/hg38.fa)
+python scripts/genomewide_chrombpnet.py score        # out-of-fold ChromBPNet, resumable (~8 h on Apple MPS)
+python scripts/genomewide_chrombpnet.py evaluate     # -> results/platform_v1_genomewide.json
+python scripts/genomewide_chrombpnet.py recalibrate  # isotonic map + list spread into the bundle
 ```
 
 ## Roadmap
@@ -1063,4 +1139,6 @@ regulome prioritize my.vcf --cell-type K562 --budget 100   # research mode from 
 6. **Workbench** (done): bundles, locus prediction, VCF scoring, a retraining loop with pre-flight and
    promotion checks, and a local web UI and API over them. Still to do: a measured fine-tuning run.
 7. **Research mode** (phase 1 done): ChromBPNet as a second model, a combiner calibrated on MPRA data,
-   trust labels and budgets. Gates on chr9: see Stage 7 (two of six cell-type gates failed).
+   trust labels and budgets. Gates on chr9: see Stage 7 (two of six cell-type gates failed). Phase 1.5
+   (done): out-of-fold check on 21 more chromosomes; ranking and trust labels hold, and calibration
+   was fixed with a cross-fit isotonic map and list-level spread.

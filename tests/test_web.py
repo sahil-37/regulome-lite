@@ -229,6 +229,7 @@ def test_research_mode(app_dirs, world, ds_root, research):  # noqa: F811
                                      **research))
     cfg = c.get("/api/config").json()
     assert cfg["research_mode"]["cell_types"] == [{"key": "TESTCELL", "name": "test cell", "validated": False}]
+    assert cfg["research_mode"]["recalibration"] is None                 # the fixture bundle has none
     assert "platform-v1" not in {b["dir"] for b in cfg["bundles"]}
     s = _chrA(world)
     alt = lambda b: "ACGT"[("ACGT".index(b) + 1) % 4]  # noqa: E731

@@ -70,3 +70,25 @@ def test_trust_labels():
 
 def test_direction():
     assert pz.direction(np.array([1., -2, 3]), np.array([.5, 1, 2])).tolist() == [1, 0, 1]
+
+
+def test_recalibration_keeps_ranking_and_round_trips():
+    X = pd.DataFrame({"a": np.linspace(-3, 3, 50)})
+    m = pz.Combiner(["a"], mu=[0.0], sd=[1.0], w=[0.0, 1.0])
+    raw = m.predict(X)
+    m.recalibration = {"x": [0.0, 0.5, 1.0], "y": [0.0, 0.2, 0.6], "tau": 0.1}   # overconfident model, shrunk
+    p = pz.Combiner.from_json(m.to_json()).predict(X)
+    assert np.array_equal(np.argsort(-raw, kind="mergesort"), np.argsort(-p, kind="mergesort"))
+    assert (p <= raw + 1e-12).all() and p.max() < 0.6
+    assert np.allclose(m.predict(X, raw=True), raw)
+    assert pz.Combiner(["a"]).to_json().get("recalibration") is None and pz.Combiner(["a"]).tau == 0.0
+
+
+def test_list_level_spread_widens_interval():
+    p = np.full(200, 0.5)
+    exact, wide = pz.expected_hits(p), pz.expected_hits(p, tau=0.1)
+    assert wide["expected"] == exact["expected"] == 100
+    assert wide["interval"][0] < exact["interval"][0] and wide["interval"][1] > exact["interval"][1]
+    sd = np.sqrt(50 + 100)                                           # binomial 50 + (0.1 * 100)^2
+    assert wide["interval"][1] == int(np.ceil(100 + 1.6449 * sd))
+    assert pz.budget(p, 10, tau=0.1)["interval"][1] <= 10

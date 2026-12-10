@@ -275,7 +275,8 @@ def create_app(bundles_dir="bundles", genome=("data/genome",), measured=None, at
         f = platform_root / "prioritizer.json"
         if not f.exists():
             return None
-        meta = json.loads(f.read_text()).get("meta", {})
+        spec = json.loads(f.read_text())
+        meta, recal = spec.get("meta", {}), spec.get("recalibration") or {}
         cells = sorted(p.parent.name for p in chrombpnet_dir.glob("*/models.json")) if chrombpnet_dir.exists() else []
         names = {}
         for c in cells:
@@ -285,7 +286,8 @@ def create_app(bundles_dir="bundles", genome=("data/genome",), measured=None, at
                                for c in cells],
                 "sequence_bundle": meta.get("sequence_bundle"), "spec": meta.get("spec"),
                 "gates": meta.get("gates"), "chr9_calibration": meta.get("chr9_calibration"),
-                "trained_on": meta.get("trained_on"), "validated_on": meta.get("validated_on")}
+                "trained_on": meta.get("trained_on"), "validated_on": meta.get("validated_on"),
+                "recalibration": {"tau": recal.get("tau"), "fit_on": recal.get("fit_on")} if recal else None}
 
     def prioritizer():
         from regulome.prioritize import Prioritizer
