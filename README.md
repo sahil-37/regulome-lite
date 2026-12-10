@@ -1,5 +1,7 @@
 # regulome-lite
 
+[![ci](https://github.com/sahil-37/regulome-lite/actions/workflows/ci.yml/badge.svg)](https://github.com/sahil-37/regulome-lite/actions/workflows/ci.yml)
+
 Predicting chromatin state from DNA sequence, built as infrastructure first: a pinned ENCODE data
 pipeline, a reproducible dataset, then distributed training and biological evaluation.
 
