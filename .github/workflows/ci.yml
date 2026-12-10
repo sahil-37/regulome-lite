@@ -1,0 +1,61 @@
+# Runs on every push to main and on every pull request.
+# Three jobs run in parallel on fresh Ubuntu machines; all must pass for a green check.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# A newer push to the same branch cancels the older run still in progress.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# The workflow only reads the code; it cannot push or change the repo.
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/ruff-action@v3
+        with:
+          version: "0.17.7"        # pinned, so a new ruff release cannot turn CI red overnight
+          args: check .
+
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash -el {0}        # login shell, so the micromamba environment is active
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-file: environment.yml   # the same environment the README tells users to create
+          cache-environment: true             # later runs reuse it instead of solving again
+      - run: pip install --no-deps -e .
+      - run: regulome --help > /dev/null      # the console script installs and imports
+      # Every test builds a small synthetic genome: no ENCODE data, network, GPU or Modal.
+      - run: pytest -q --ignore=tests/test_dist.py
+
+  distributed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20            # these tests spawn processes; never let a hang burn the minutes budget
+    defaults:
+      run:
+        shell: bash -el {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-file: environment.yml
+          cache-environment: true
+      - run: pip install --no-deps -e .
+      # Two CPU processes train through the real launch path (torchrun -> regulome train)
+      # with DDP and FSDP over the gloo backend, then resume the checkpoint on one process.
+      - run: pytest -q tests/test_dist.py
